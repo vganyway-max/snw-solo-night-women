@@ -1,0 +1,9 @@
+{
+  "name": "snw-solo-night-women",
+  "displayName": "SNW Solo Night Women",
+  "version": "1.4.1",
+  "description": "SNW Solo Night Women · Validation: metodo aperto per valutare bar, wine bar e locali per donne che escono o bevono da sole, con verifica sempre live.",
+  "author": { "name": "SNW Solo Night Women" },
+  "license": "MIT",
+  "keywords": ["solo-travel", "women", "bar", "nightlife", "safety", "italiano"]
+}
