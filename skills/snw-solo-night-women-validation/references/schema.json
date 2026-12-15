@@ -1,0 +1,401 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://solonightforwomen.app/schemas/snw-validation-schema.json",
+  "title": "SNW Solo Night Women Validation Output v1.4",
+  "description": "Schema per l'output prodotto da un agente AI dopo aver applicato il protocollo SNW Validation Layer a un locale, tramite ricerca live.",
+  "type": "object",
+  "required": [
+    "venue",
+    "eligibility",
+    "ratings",
+    "additionalServices",
+    "positiveSignals",
+    "certification",
+    "verification"
+  ],
+  "properties": {
+    "venue": {
+      "type": "object",
+      "description": "Dati identificativi del locale.",
+      "required": [
+        "name",
+        "city",
+        "area",
+        "type"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Nome del locale."
+        },
+        "city": {
+          "type": "string",
+          "description": "Città."
+        },
+        "area": {
+          "type": "string",
+          "description": "Zona/quartiere/sestiere/distretto, secondo la convenzione della città."
+        },
+        "address": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Indirizzo completo, se disponibile."
+        },
+        "type": {
+          "type": "string",
+          "description": "Tipologia di locale (es. Cocktail bar, Wine bar, Speakeasy, Bacaro, Pub)."
+        },
+        "priceRange": {
+          "type": "object",
+          "properties": {
+            "min": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "max": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "currency": {
+              "type": "string",
+              "description": "Codice valuta ISO 4217, es. EUR, GBP, USD."
+            }
+          }
+        },
+        "openingHours": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Orario di apertura serale, se disponibile."
+        },
+        "googleMapsUrl": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        }
+      }
+    },
+    "eligibility": {
+      "type": "object",
+      "description": "Esito della verifica dei criteri minimi di ammissibilità (sezione 3 del protocollo).",
+      "required": [
+        "isEligible",
+        "googleRating",
+        "reviewCount"
+      ],
+      "properties": {
+        "isEligible": {
+          "type": "boolean"
+        },
+        "googleRating": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 5
+        },
+        "reviewCount": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "hasRecentReviews": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Almeno una recensione negli ultimi 6 mesi. null se le date delle recensioni non sono disponibili."
+        },
+        "hasBarCounter": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Segnale positivo opzionale: mai requisito di ammissibilità e mai motivo di esclusione."
+        },
+        "isOperational": {
+          "type": "boolean",
+          "description": "Il locale risulta attivo, non chiuso permanentemente."
+        },
+        "reasonIfNotEligible": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "ratings": {
+      "type": "object",
+      "description": "Le 4 dimensioni core del rating SNW (0-5 stelle; 0 = non verificabile).",
+      "required": [
+        "soloWomanVibe",
+        "drinkQuality",
+        "routeSafety",
+        "bathroom"
+      ],
+      "properties": {
+        "soloWomanVibe": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "drinkQuality": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "routeSafety": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "bathroom": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        }
+      }
+    },
+    "additionalServices": {
+      "type": "object",
+      "description": "Servizi opzionali confermati da fonti (0 = nessuna menzione trovata, non 'assente per certo').",
+      "properties": {
+        "reservedBarSpot": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5,
+          "description": "Drink custodito al bancone quando la donna si allontana (es. va in bagno)."
+        },
+        "taxiEscort": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5,
+          "description": "Accompagnamento al taxi/uscita sicura."
+        },
+        "trustedContact": {
+          "type": "object",
+          "properties": {
+            "score": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 5
+            },
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Nome/ruolo del referente, se trovato."
+            }
+          }
+        },
+        "separateBathroomEntrance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5,
+          "description": "Bagno con entrata separata. Servizio opzionale, mai tassativo."
+        },
+        "feminineHygieneProducts": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        }
+      }
+    },
+    "positiveSignals": {
+      "type": "array",
+      "description": "Tag brevi di segnali positivi rilevati nelle recensioni (es. 'Staff professionale', 'Zona illuminata').",
+      "items": {
+        "type": "string"
+      }
+    },
+    "certification": {
+      "type": "object",
+      "description": "Tag ed esito di certificazione secondo la sezione 6 del protocollo.",
+      "required": [
+        "tags",
+        "sisterlyQuote"
+      ],
+      "properties": {
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "Solo_Friendly",
+              "Safe_Space",
+              "Solo_Night_Women",
+              "SNW_Certified",
+              "not_eligible"
+            ]
+          }
+        },
+        "sisterlyQuote": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Breve frase estratta/sintetizzata (mai inventata) da una recensione reale, in tono sorellare."
+        }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "description": "Metadati obbligatori sulla verifica in tempo reale (sezione 1 e 7 del protocollo).",
+      "required": [
+        "timestamp",
+        "sources",
+        "confidence",
+        "protocolVersion"
+      ],
+      "properties": {
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Data/ora ISO 8601 della ricerca live corrente. Non riutilizzabile da sessioni precedenti."
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Elenco delle fonti effettivamente consultate in questa sessione (es. 'Google Maps', 'Instagram ufficiale')."
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ],
+          "description": "Quanto sono stati verificabili i dati raccolti."
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Note su dati mancanti, fonti irraggiungibili, o limiti della valutazione."
+        },
+        "protocolVersion": {
+          "type": "string",
+          "description": "Versione del protocollo SNW applicata, es. 1.0"
+        },
+        "validationStatus": {
+          "type": "string",
+          "enum": [
+            "complete",
+            "partial"
+          ],
+          "description": "complete = ammissibilità verificata (rating e recensioni letti). partial = rating o recensioni non raggiungibili: nessuna stella, nessun tag."
+        },
+        "userReportedData": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "Dati forniti dalla persona (es. rating e n. recensioni letti da lei su Google Maps), da dichiarare come tali.",
+          "properties": {
+            "googleRating": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "reviewCount": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "venue": {
+        "name": "Manifattura",
+        "city": "Firenze",
+        "area": "Piazza San Pancrazio",
+        "address": null,
+        "type": "Cocktail bar",
+        "priceRange": {
+          "min": 10,
+          "max": 14,
+          "currency": "EUR"
+        },
+        "openingHours": "18:00–01:00",
+        "googleMapsUrl": null
+      },
+      "eligibility": {
+        "isEligible": true,
+        "googleRating": 4.7,
+        "reviewCount": 324,
+        "hasRecentReviews": true,
+        "hasBarCounter": true,
+        "isOperational": true,
+        "reasonIfNotEligible": null
+      },
+      "ratings": {
+        "soloWomanVibe": 5,
+        "drinkQuality": 5,
+        "routeSafety": 4,
+        "bathroom": 4
+      },
+      "additionalServices": {
+        "reservedBarSpot": 5,
+        "taxiEscort": 4,
+        "trustedContact": {
+          "score": 3,
+          "name": "Angela"
+        },
+        "separateBathroomEntrance": 5,
+        "feminineHygieneProducts": 2
+      },
+      "positiveSignals": [
+        "Staff professionale",
+        "Ambiente rilassato",
+        "Bancone comodo",
+        "Bagni curati",
+        "Zona illuminata",
+        "Clientela rispettosa",
+        "Bariste presenti"
+      ],
+      "certification": {
+        "tags": [
+          "Solo_Friendly",
+          "Safe_Space",
+          "Solo_Night_Women",
+          "SNW_Certified"
+        ],
+        "sisterlyQuote": "Ti siedi al bancone e ti senti subito libera e a tuo agio — staff discreto e rispettoso, nessuna pressione, solo il tuo drink 🌙"
+      },
+      "verification": {
+        "timestamp": "2026-09-14T20:15:00+02:00",
+        "sources": [
+          "Google Maps",
+          "Recensioni Google (ultimi 6 mesi)"
+        ],
+        "confidence": "high",
+        "notes": null,
+        "protocolVersion": "1.4",
+        "validationStatus": "complete"
+      }
+    }
+  ]
+}
