@@ -1,0 +1,11 @@
+{
+  "name": "snw-solo-night-women",
+  "owner": { "name": "SNW Solo Night Women" },
+  "plugins": [
+    {
+      "name": "snw-solo-night-women",
+      "source": "./",
+      "description": "Metodo aperto per valutare locali per donne che escono da sole, con verifica sempre live."
+    }
+  ]
+}
