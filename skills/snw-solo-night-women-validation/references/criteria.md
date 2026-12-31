@@ -31,18 +31,36 @@ Se un requisito non è superato: `certification.tags = ["not_eligible"]` e motiv
 **Stato attuale:** Sicurezza percorso e Bagno non vengono valutate perché Google non fornisce dati sufficienti: restano senza stelle finché non ci saranno dati affidabili. Per ora si valutano Solo Woman Vibe e Qualità drink.
 
 ### 🌙 Solo Woman Vibe — accoglienza per una donna sola
-- 5: bancone, clientela locale, staff che interagisce con naturalezza con chi è sola
-- 4: accogliente, nessun disagio percepibile
-- 3: ok ma anonimo, nessun segnale né positivo né negativo
-- 2: orientato a gruppi/coppie, poco spazio per chi è sola
-- 1: sconsigliato (segnali di disagio nelle recensioni)
+
+Le stelle non nascono dall'impressione: partono da un punto fisso e si muovono solo per segnali scritti nelle recensioni o nelle schede.
+
+- **Punto di partenza: 3** (locale ammissibile, nessun segnale né positivo né negativo)
+- **4**: almeno un segnale chiaro di accoglienza per chi è da solo o per le donne (es. "sono venuta da sola e mi sono sentita a mio agio", staff che accoglie e parla con chi è al bancone) e nessun segnale negativo
+- **5**: almeno due segnali di questo tipo, da recensioni diverse, e nessun segnale negativo
+- **2**: le recensioni descrivono un locale orientato a gruppi o coppie, molto rumoroso o con clientela di soli eventi, PR o influencer, con poco spazio per chi è da sola
+- **1**: segnali di disagio, molestie o attenzioni indesiderate
+- Il bancone, se c'è, conta solo se le recensioni lo collegano all'accoglienza di chi è da solo. Se manca, le stelle non scendono
+- Se non hai potuto leggere il testo di almeno 3 recensioni, resta a 3 e dillo
 
 ### 🍸 Qualità drink
-- 5: eccellenza riconosciuta (premi, menzioni, recensioni entusiaste costanti)
-- 4: ottima, recensioni costantemente positive sui drink
-- 3: buona, nella media
-- 2: nella media, poche menzioni specifiche
-- 1: base o recensioni negative
+
+Punto di partenza = rating Google, il solo numero oggettivo:
+
+| Rating Google | Stelle di partenza |
+|---|---|
+| 4,5 – 4,6 | 3 |
+| 4,7 – 4,8 | 4 |
+| 4,9 – 5,0 | 5 se le recensioni sono almeno 100, altrimenti 4 |
+
+Poi si può salire o scendere **di una sola stella**, e solo con prove nel testo delle recensioni lette:
+- **+1** se almeno due recensioni, diverse tra loro, lodano in modo specifico drink, vini o cocktail (non il locale in generale)
+- **−1** se almeno due recensioni, diverse tra loro, criticano drink, vini o porzioni
+- una recensione sola non basta per spostare le stelle
+- massimo 5, minimo 1
+
+Esempi: rating 4,5 con più recensioni che lodano la carta dei vini → 4. Rating 4,9 con 300 recensioni e una sola critica ai calici piccoli → 5.
+
+Così due locali con un rating simile non possono avere punteggi molto diversi senza una ragione scritta.
 
 ### 🛤️ Sicurezza percorso (la zona/via, non l'interno)
 - 5: zona pedonale o lungomare, ottima illuminazione, molto frequentata la sera
